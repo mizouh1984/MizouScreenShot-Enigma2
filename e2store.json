@@ -1,0 +1,32 @@
+{
+  "id": "enigma2-plugin-extensions-mizouscreenshot",
+  "name": "MizouScreenShot",
+  "version": "1.0.1",
+  "author": "mizouh1984",
+  "exclusive_tag": "mizouh1984",
+  "category": "Extensions",
+  "compatibility": [
+    "OpenATV",
+    "OpenPLi",
+    "OpenBH",
+    "OpenViX",
+    "Egami",
+    "Pure2",
+    "VTi",
+    "DreamOS OE2.5",
+    "DreamOS OE2.6"
+  ],
+  "architectures": [
+    "all",
+    "mips32el",
+    "cortexa15hf",
+    "aarch64",
+    "sh4"
+  ],
+  "packages": {
+    "ipk": "https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_1.0.1_all.ipk",
+    "deb": "https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_1.0.1_all.deb"
+  },
+  "homepage": "https://github.com/mizouh1984/MizouScreenShot-Enigma2",
+  "update_feed": "https://raw.githubusercontent.com/mizouh1984/MizouScreenShot-Enigma2/main/version.json"
+}
