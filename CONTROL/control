@@ -1,0 +1,12 @@
+Package: enigma2-plugin-extensions-mizouscreenshot
+Version: 1.0.1
+Description: Exclusive Enigma2 high-quality PNG screenshot plugin with custom folder, hotkey remapping, gallery browser, and GitHub auto-update by mizouh1984.
+Section: extra
+Priority: optional
+Maintainer: mizouh1984 <mizouh1984@users.noreply.github.com>
+License: GPLv3
+Architecture: all
+OE: enigma2-plugins
+Homepage: https://github.com/mizouh1984/MizouScreenShot-Enigma2
+Source: https://github.com/mizouh1984/MizouScreenShot-Enigma2
+Depends: aio-grab

@@ -1,0 +1,6 @@
+#!/bin/sh
+echo "Installing MizouScreenShot v1.0.1 by mizouh1984..."
+chmod 0644 /usr/lib/enigma2/python/Plugins/Extensions/MizouScreenShot/*.py 2>/dev/null || true
+chmod 0644 /usr/lib/enigma2/python/Plugins/Extensions/MizouScreenShot/*.xml 2>/dev/null || true
+echo "MizouScreenShot installed. Please restart Enigma2 GUI."
+exit 0

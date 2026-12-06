@@ -1,0 +1,5 @@
+#!/bin/sh
+echo "Removing MizouScreenShot..."
+rm -rf /usr/lib/enigma2/python/Plugins/Extensions/MizouScreenShot/__pycache__ 2>/dev/null || true
+rm -f /usr/lib/enigma2/python/Plugins/Extensions/MizouScreenShot/*.pyc 2>/dev/null || true
+exit 0
