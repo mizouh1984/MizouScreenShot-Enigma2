@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MizouScreenShot — Exclusive Enigma2 Plugin by mizouh1984</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #090d16;
+      --bg-card: #111827;
+      --bg-card-hover: #172033;
+      --border-color: #1f2937;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --green: #10b981;
+      --purple: #8b5cf6;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.7;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.08), transparent 35%);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    /* Navbar */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border-color);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .brand span.badge {
+      background: linear-gradient(135deg, var(--accent), var(--purple));
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 3.5rem 1rem 2.5rem;
+    }
+
+    .version-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: linear-gradient(to left, #ffffff, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto 2rem;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    /* Download Buttons */
+    .download-grid {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.9rem 1.75rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-ipk {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #090d16;
+      box-shadow: 0 8px 25px var(--accent-glow);
+    }
+
+    .btn-deb {
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      color: #ffffff;
+      box-shadow: 0 8px 25px rgba(139, 92, 246, 0.25);
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .stats-bar strong {
+      color: var(--text-main);
+    }
+
+    /* Features Grid */
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin: 3rem 0 1.5rem;
+      text-align: center;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.4);
+      background: var(--bg-card-hover);
+    }
+
+    .card-icon {
+      font-size: 1.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Telnet Box */
+    .telnet-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .telnet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .telnet-header span {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.95rem;
+    }
+
+    .copy-btn {
+      background: #1e293b;
+      color: var(--text-main);
+      border: 1px solid #334155;
+      padding: 0.35rem 0.85rem;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent);
+      color: #090d16;
+      font-weight: 700;
+    }
+
+    pre {
+      background: #060910;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 1rem;
+      overflow-x: auto;
+      direction: ltr;
+      text-align: left;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: #38bdf8;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <a href="#" class="brand">
+        📸 MizouScreenShot
+        <span class="badge">Enigma2</span>
+      </a>
+      <nav class="nav-links">
+        <a href="https://github.com/mizouh1984/MizouScreenShot-Enigma2" target="_blank">GitHub</a>
+        <a href="https://github.com/mizouh1984/E2Store" target="_blank">E2 Store</a>
+        <a href="#install">التثبيت</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="version-pill">
+        <span class="pulse-dot"></span>
+        <span>آخر إصدار متاح: <strong id="latest-version">v1.0.1</strong></span>
+      </div>
+
+      <h1>MizouScreenShot لـ Enigma2</h1>
+      <p>
+        بلوجن احترافي وحصري من تطوير <strong>mizouh1984</strong> لالتقاط لقطات الشاشة بصيغة <strong>PNG</strong> أصلية عالية الجودة حتى دقة 4K UHD، مع الحفظ التلقائي، معرض صور مدمج، والتحديث التلقائي المباشر.
+      </p>
+
+      <div class="download-grid">
+        <a id="btn-ipk" href="https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_all.ipk" class="btn btn-ipk">
+          ⬇️ تحميل نسخه IPK (OpenATV / OpenPLi / EGAMI)
+        </a>
+        <a id="btn-deb" href="https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_all.deb" class="btn btn-deb">
+          ⬇️ تحميل نسخه DEB (DreamOS OE2.5 / OE2.6)
+        </a>
+      </div>
+
+      <div class="stats-bar">
+        <span>📦 إجمالي التحميلات: <strong id="total-downloads">...</strong></span>
+        <span>🐍 البيئة: <strong>Python 2.7 & Python 3.x</strong></span>
+        <span>🛒 متوفر أيضاً على: <strong>E2 Store</strong></span>
+      </div>
+    </section>
+
+    <h2 class="section-title">✨ المميزات الرئيسية</h2>
+    <section class="features">
+      <div class="card">
+        <div class="card-icon">🖼️</div>
+        <h3>جودة PNG أصلية (Lossless)</h3>
+        <p>يعتمد على محرك <code>aio-grab</code> لتصوير البث المباشر وواجهة القوائم بدقة تصل إلى 4K UHD دون أي تأثير أو تقطيع على القناة.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🗂️</div>
+        <h3>تسمية وحفظ تلقائي</h3>
+        <p>حفظ تلقائي بصيغة <code>Mizou_ChannelName_YYYY-MM-DD_HH-MM-SS.png</code> داخل مجلد مخصص على وحدة التخزين.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">💾</div>
+        <h3>دعم جميع وحدات التخزين</h3>
+        <p>يدعم القرص الصلب <code>/media/hdd</code>، الفلاش <code>/media/usb</code>، كارت الذاكرة، ومسارات الشبكة مع معرض صور مدمج.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🎮</div>
+        <h3>تخصيص أزرار الريموت</h3>
+        <p>إمكانية اختيار زر الريموت المناسب وتحديد نوع الضغط (قصير أو طويل) لالتقاط الصورة مباشرة من الإعدادات.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🔄</div>
+        <h3>تحديث تلقائي مباشر (OTA)</h3>
+        <p>يتحقق البلوجن من ملف <code>version.json</code> في المستودع ويثبت التحديث المناسب (IPK أو DEB) بضغطة زر.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🧩</div>
+        <h3>توافق شامل مع كافة الصور</h3>
+        <p>يعمل بكفاءة على OpenATV, OpenPLi, EGAMI, OpenBH, OpenViX, Pure2, VTi, TeamBlue وصور DreamOS.</p>
+      </div>
+    </section>
+
+    <h2 class="section-title" id="install">🚀 التثبيت السريع عبر Telnet / SSH</h2>
+
+    <div class="telnet-box">
+      <div class="telnet-header">
+        <span>1️⃣ أجهزة IPK (OpenATV, OpenPLi, EGAMI, OpenBH, OpenViX, VTi)</span>
+        <button class="copy-btn" onclick="copyCmd('cmd-ipk', this)">نسخ الأمر</button>
+      </div>
+      <pre id="cmd-ipk">wget -qO /tmp/mizouscreenshot.ipk https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_all.ipk && opkg install --force-overwrite /tmp/mizouscreenshot.ipk && rm -f /tmp/mizouscreenshot.ipk</pre>
+    </div>
+
+    <div class="telnet-box">
+      <div class="telnet-header">
+        <span>2️⃣ أجهزة DreamOS DEB (OE2.5 / OE2.6)</span>
+        <button class="copy-btn" onclick="copyCmd('cmd-deb', this)">نسخ الأمر</button>
+      </div>
+      <pre id="cmd-deb">wget -qO /tmp/mizouscreenshot.deb https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_all.deb && dpkg -i /tmp/mizouscreenshot.deb && apt-get -f -y install && rm -f /tmp/mizouscreenshot.deb</pre>
+    </div>
+
+    <footer>
+      تطوير وبرمجة <a href="https://github.com/mizouh1984" target="_blank">mizouh1984</a> • متوافق مع متجر <a href="https://github.com/mizouh1984/E2Store" target="_blank">E2 Store</a>
+    </footer>
+  </div>
+
+  <script>
+    function copyCmd(elementId, btn) {
+      const text = document.getElementById(elementId).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const oldText = btn.textContent;
+        btn.textContent = '✅ تم النسخ!';
+        setTimeout(() => btn.textContent = oldText, 2000);
+      });
+    }
+
+    async function loadGitHubReleaseData() {
+      const repo = 'mizouh1984/MizouScreenShot-Enigma2';
+      try {
+        const res = await fetch(`https://api.github.com/repos/${repo}/releases`);
+        const releases = await res.json();
+        if (Array.isArray(releases) && releases.length > 0) {
+          const latest = releases[0];
+          if (latest.tag_name) {
+            document.getElementById('latest-version').textContent = latest.tag_name;
+          }
+
+          let totalDownloads = 0;
+          releases.forEach(rel => {
+            if (Array.isArray(rel.assets)) {
+              rel.assets.forEach(asset => {
+                totalDownloads += asset.download_count || 0;
+              });
+            }
+          });
+          document.getElementById('total-downloads').textContent = totalDownloads.toLocaleString();
+        }
+      } catch (err) {
+        document.getElementById('total-downloads').textContent = 'متاح';
+      }
+    }
+
+    loadGitHubReleaseData();
+  </script>
+</body>
+</html>
