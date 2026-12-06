@@ -2,7 +2,7 @@
 """
 MizouScreenShot - Exclusive Enigma2 High-Quality Screenshot Plugin
 Author      : mizouh1984
-Version     : 1.0.1
+Version     : 1.0.4
 Repository  : https://github.com/mizouh1984/MizouScreenShot-Enigma2
 License     : GPLv3
 Compatibility: Python 2.7 / Python 3.x | OE2.0 / OE2.5 / OE2.6 (IPK & DEB)
