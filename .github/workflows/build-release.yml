@@ -1,1 +1,127 @@
-.github/workflows/build-release.yml
+
+name: Build & Release MizouScreenShot
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'رقم الإصدار الجديد (مثال: 1.0.2)'
+        required: true
+        default: '1.0.2'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Determine Version Number
+        id: get_version
+        run: |
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            RAW_VER="${{ github.event.inputs.version }}"
+          else
+            RAW_VER="${GITHUB_REF#refs/tags/}"
+          fi
+          CLEAN_VER="${RAW_VER#v}"
+          echo "clean_ver=${CLEAN_VER}" >> $GITHUB_OUTPUT
+          echo "tag_ver=v${CLEAN_VER}" >> $GITHUB_OUTPUT
+
+      - name: Build IPK & DEB Packages
+        run: |
+          VER="${{ steps.get_version.outputs.clean_ver }}"
+          PKG_NAME="enigma2-plugin-extensions-mizouscreenshot"
+          PLUGIN_DIR="usr/lib/enigma2/python/Plugins/Extensions/MizouScreenShot"
+
+          mkdir -p build_pkg/${PLUGIN_DIR}
+          mkdir -p build_pkg/CONTROL
+          mkdir -p dist
+
+          # نسخ ملفات البلوجن (تعديل المسار حسب هيكلة مستودعك)
+          if [ -d "usr" ]; then
+            cp -r usr/* build_pkg/usr/
+          elif [ -d "src" ]; then
+            cp -r src/* build_pkg/${PLUGIN_DIR}/
+          elif [ -d "MizouScreenShot" ]; then
+            cp -r MizouScreenShot/* build_pkg/${PLUGIN_DIR}/
+          else
+            cp -r *.py *.png *.xml locale keymap* build_pkg/${PLUGIN_DIR}/ 2>/dev/null || true
+          fi
+
+          # إنشاء ملف control الخاص بـ IPK
+          cat <<EOF > build_pkg/CONTROL/control
+          Package: ${PKG_NAME}
+          Version: ${VER}
+          Description: Exclusive Enigma2 Screenshot Plugin by mizouh1984
+          Section: extra
+          Priority: optional
+          Maintainer: mizouh1984
+          Architecture: all
+          Homepage: https://github.com/mizouh1984/MizouScreenShot-Enigma2
+          Depends: aio-grab
+          EOF
+
+          # بناء حزمة IPK (بصيغة ar قياسية متوافقة مع كافة صور Enigma2)
+          mkdir -p ipk_tmp
+          tar -czf ipk_tmp/data.tar.gz -C build_pkg usr
+          tar -czf ipk_tmp/control.tar.gz -C build_pkg/CONTROL .
+          echo "2.0" > ipk_tmp/debian-binary
+          (cd ipk_tmp && ar -r ../dist/${PKG_NAME}_all.ipk debian-binary control.tar.gz data.tar.gz)
+
+          # تجهيز وبناء حزمة DEB لأجهزة DreamOS (OE2.5 / OE2.6)
+          mkdir -p deb_pkg/DEBIAN
+          cp -r build_pkg/usr deb_pkg/
+          cat <<EOF > deb_pkg/DEBIAN/control
+          Package: ${PKG_NAME}
+          Version: ${VER}
+          Section: misc
+          Priority: optional
+          Architecture: all
+          Maintainer: mizouh1984
+          Description: Exclusive Enigma2 Screenshot Plugin by mizouh1984
+          Depends: aio-grab
+          EOF
+          chmod -R 755 deb_pkg/DEBIAN
+          dpkg-deb --build deb_pkg dist/${PKG_NAME}_all.deb
+
+      - name: Update version.json Automatically
+        run: |
+          VER="${{ steps.get_version.outputs.clean_ver }}"
+          cat <<EOF > version.json
+          {
+            "version": "${VER}",
+            "tag": "v${VER}",
+            "ipk_url": "https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_all.ipk",
+            "deb_url": "https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_all.deb",
+            "changelog": "Release v${VER} - MizouScreenShot by mizouh1984"
+          }
+          EOF
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add version.json
+          git diff --staged --quiet || git commit -m "chore: update version.json to v${VER} [skip ci]"
+          git push origin HEAD:main || git push origin HEAD:master || true
+
+      - name: Create GitHub Release & Upload Fixed Assets
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.get_version.outputs.tag_ver }}
+          name: "MizouScreenShot ${{ steps.get_version.outputs.tag_ver }}"
+          body: |
+            ### 📸 MizouScreenShot ${{ steps.get_version.outputs.tag_ver }}
+            - **IPK Package:** `enigma2-plugin-extensions-mizouscreenshot_all.ipk` (OpenATV, OpenPLi, EGAMI, OpenBH, OpenViX, VTi)
+            - **DEB Package:** `enigma2-plugin-extensions-mizouscreenshot_all.deb` (DreamOS OE2.5 / OE2.6)
+          files: |
+            dist/enigma2-plugin-extensions-mizouscreenshot_all.ipk
+            dist/enigma2-plugin-extensions-mizouscreenshot_all.deb
+          draft: false
+          prerelease: false
