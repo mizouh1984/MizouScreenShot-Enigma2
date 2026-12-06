@@ -21,10 +21,9 @@
 
 ---
 
-## 🚀 التثبيت عبر Telnet / SSH
+## 🚀 التثبيت السريع عبر Telnet / SSH
 
-### 1️⃣ أجهزة IPK (OpenATV, OpenPLi, EGAMI, OpenBH, OpenViX, VTi)
-انسخ الأمر التالي والصقه في نافذة Telnet أو SSH واضغط `Enter`:
+انسخ هذا الأمر القصير فقط والصقه في نافذة Telnet أو SSH (يتعرف تلقائياً على نوع الرسيفر IPK أو DreamOS DEB):
 
 ```sh
-wget -qO /tmp/mizouscreenshot.ipk [https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_1.0.1_all.ipk](https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_1.0.1_all.ipk) && opkg install --force-overwrite /tmp/mizouscreenshot.ipk && rm -f /tmp/mizouscreenshot.ipk
+wget -qO- [https://mizouh1984.github.io/MizouScreenShot-Enigma2/install.sh](https://mizouh1984.github.io/MizouScreenShot-Enigma2/install.sh) | sh
