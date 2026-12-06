@@ -1,11 +1,7 @@
 {
-  "plugin": "MizouScreenShot",
-  "package": "enigma2-plugin-extensions-mizouscreenshot",
-  "version": "1.0.1",
-  "author": "mizouh1984",
-  "exclusive": "mizouh1984",
-  "ipk_url": "https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_1.0.1_all.ipk",
-  "deb_url": "https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_1.0.1_all.deb",
-  "changelog": "Release v1.0.1: Universal Python 2/3 & IPK/DEB support, lossless PNG capture, date/time folder naming, customizable hotkeys, gallery browser, and auto-updater.",
-  "min_enigma2": "2.0"
+  "version": "1.0.2",
+  "tag": "v1.0.2",
+  "ipk_url": "https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_all.ipk",
+  "deb_url": "https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_all.deb",
+  "changelog": "Release v1.0.2 - MizouScreenShot by mizouh1984"
 }
