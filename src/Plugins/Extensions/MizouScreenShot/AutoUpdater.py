@@ -136,40 +136,13 @@ class MizouAutoUpdater(object):
             session.open(MessageBox, "Update download failed:\n%s" % exc, MessageBox.TYPE_ERROR)
             return
 
+        plugin_dir = os.path.dirname(os.path.abspath(__file__))
+        clean_cache = "rm -rf '%s/__pycache__' '%s'/*.pyc" % (plugin_dir, plugin_dir)
+
         if pkg_fmt == "deb":
-            cmd = "DEBIAN_FRONTEND=noninteractive dpkg -i --force-overwrite --force-confold '%s' || apt-get -f -y install" % tmp_pkg
-        else:
-            cmd = "opkg install --force-reinstall '%s'" % tmp_pkg
-
-        self._container = eConsoleAppContainer()
-        self._conn = connect_app_closed(
-            self._container,
-            lambda retval: self._on_install_done(session, retval, tmp_pkg),
-        )
-        self._container.execute("/bin/sh", "/bin/sh", "-c", cmd)
-
-    def _on_install_done(self, session, retval, tmp_pkg):
-        self._conn = None
-        self._container = None
-        try:
-            if os.path.exists(tmp_pkg):
-                os.remove(tmp_pkg)
-        except Exception:
-            pass
-
-        if retval == 0:
-            session.openWithCallback(
-                lambda restart: session.open(TryQuitMainloop, 3) if restart else None,
-                MessageBox,
-                "%s updated successfully!\nRestart Enigma2 GUI now to activate the new version?" % PLUGIN_NAME,
-                MessageBox.TYPE_YESNO,
+            cmd = "%s && DEBIAN_FRONTEND=noninteractive dpkg -i --force-overwrite --force-confold '%s' || apt-get -f -y install" % (
+                clean_cache,
+                tmp_pkg,
             )
         else:
-            session.open(
-                MessageBox,
-                "Update installation returned exit code %s." % retval,
-                MessageBox.TYPE_ERROR,
-            )
-
-
-auto_updater = MizouAutoUpdater()
+            cmd = "%s && opkg install --
