@@ -12,7 +12,13 @@ from Screens.MessageBox import MessageBox
 from Tools import Notifications
 
 from . import init_plugin_config, get_screenshot_directory, PLUGIN_NAME
-from .compat import makedirs_p, sanitize_filename, connect_app_closed, get_free_space_mb
+from .compat import (
+    makedirs_p,
+    sanitize_filename,
+    connect_app_closed,
+    get_free_space_mb,
+    shell_quote,
+)
 
 
 def find_grab_binary():
@@ -128,14 +134,15 @@ class MizouScreenshotManager(object):
 
         args.append(output_path)
 
+        cmd_str = " ".join([shell_quote(a) for a in args])
         self._busy = True
         self._container = eConsoleAppContainer()
         self._closed_conn = connect_app_closed(
             self._container,
             lambda retval: self._on_capture_finished(retval, output_path, used_fallback),
         )
-        print("[%s] Executing: %s" % (PLUGIN_NAME, " ".join(args)))
-        self._container.execute(*args)
+        print("[%s] Executing: %s" % (PLUGIN_NAME, cmd_str))
+        self._container.execute(cmd_str)
 
     def _on_capture_finished(self, retval, output_path, used_fallback):
         self._busy = False

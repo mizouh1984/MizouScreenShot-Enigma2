@@ -1,29 +1,30 @@
-# 📸 MizouScreenShot — Exclusive Enigma2 Plugin by mizouh1984
+# MizouScreenShot — Exclusive Enigma2 Plugin by mizouh1984
 
-[![Release](https://img.shields.io/github/v/release/mizouh1984/MizouScreenShot-Enigma2?style=for-the-badge&color=007ec6&label=Release)](https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/mizouh1984/MizouScreenShot-Enigma2/total?style=for-the-badge&color=2ea44f&label=Downloads)](https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases)
-[![Enigma2](https://img.shields.io/badge/Enigma2-Py2%20%7C%20Py3%20%7C%20DreamOS-orange?style=for-the-badge)](https://github.com/mizouh1984/MizouScreenShot-Enigma2)
+بلوجن احترافي وحصري لـ **mizouh1984** مخصص لأجهزة **Enigma2** لالتقاط لقطات الشاشة بصيغة **PNG** عالية الجودة وتخزينها تلقائياً على القرص الصلب أو وحدة USB خارجية مع التسمية التلقائية بالتاريخ والوقت، متصفح صور مدمج، تخصيص الأزرار، والتحديث التلقائي المباشر عبر GitHub و E2 Store.
 
-بلوجن احترافي وحصري من تطوير **mizouh1984** لأجهزة **Enigma2** لالتقاط لقطات الشاشة بصيغة **PNG** أصلية عالية الجودة (حتى دقة 4K UHD)، مع الحفظ التلقائي بالتاريخ والوقت، معرض صور مدمج، تخصيص كامل لأزرار الريموت، والتحديث التلقائي المباشر عبر GitHub و **E2 Store**.
+## المميزات الرئيسية | Features
 
----
+- **جودة PNG أصلية (Lossless)**: يعتمد على `aio-grab` لتصوير الفيديو والـ OSD بدقة تصل إلى 4K UHD دون أي تأثير على بث القناة.
+- **حفظ تلقائي بالتاريخ والوقت**: تسمية تلقائية للملفات مثل `Mizou_ChannelName_YYYY-MM-DD_HH-MM-SS.png` داخل مجلد مخصص (`/media/hdd/MizouScreenshots`).
+- **دعم جميع وحدات التخزين**: القرص الصلب `/media/hdd`، الفلاش `/media/usb`، كارت الذاكرة `/media/sd`، أو أي مسار شبكة مع إمكانية استعراض الصور من متصفح ملفات الجهاز أو المعرض المدمج.
+- **تخصيص زر الالتقاط**: تغيير زر الريموت والضغط القصير أو الطويل مباشرة من واجهة الإعدادات.
+- **توافق شامل (IPK & DEB)**: متوافق مع Python 2.7 و Python 3.x على صور OpenATV, OpenPLi, OpenBH, OpenViX, Egami, Pure2, VTi و DreamOS (OE2.5 / OE2.6).
+- **تحديث تلقائي مباشر**: يتحقق البلوجن من `version.json` على مستودع `mizouh1984/MizouScreenShot-Enigma2` ويثبت التحديث المناسب (`.ipk` أو `.deb`) تلقائياً.
 
-## ✨ المميزات الرئيسية | Key Features
+## التثبيت عبر Telnet / SSH
 
-- **جودة PNG أصلية (Lossless):** يعتمد على محرك `aio-grab` لتصوير البث المباشر وواجهة القوائم (OSD) بدقة تصل إلى **4K UHD** دون أي تأثير أو تقطيع على القناة.
-- **تسمية وحفظ تلقائي:** تنظيم وحفظ اللقطات تلقائياً بصيغة `Mizou_ChannelName_YYYY-MM-DD_HH-MM-SS.png` داخل مجلد `/media/hdd/MizouScreenshots`.
-- **دعم شامل لوحدات التخزين:** يدعم القرص الصلب (`/media/hdd`)، وحدات الفلاش (`/media/usb`)، كروت الذاكرة (`/media/sd`)، أو مسارات الشبكة، مع متصفح ومعرض صور مدمج لاستعراض اللقطات وحذفها مباشرة من الرسيفر.
-- **تخصيص زر الالتقاط:** إمكانية اختيار زر الريموت المناسب وتحديد نوع الضغط (ضغطة قصيرة أو طويلة) مباشرة من إعدادات البلوجن.
-- **توافق واسع (IPK & DEB):** يعمل بسلاسة على بيئتي **Python 2.7** و **Python 3.x** وعلى مختلف الصور:
-  - `OpenATV` • `OpenPLi` • `EGAMI` • `OpenBH` • `OpenViX` • `Pure2` • `VTi` • `TeamBlue`
-  - صور `DreamOS` (`OE2.5` / `OE2.6`)
-- **تحديث تلقائي مدمج (OTA):** يفحص البلوجن ملف `version.json` في المستودع ويقوم بتحميل وتثبيت التحديث المناسب (`.ipk` أو `.deb`) بضغطة زر.
-
----
-
-## 🚀 التثبيت السريع عبر Telnet / SSH
-
-انسخ هذا الأمر القصير فقط والصقه في نافذة Telnet أو SSH (يتعرف تلقائياً على نوع الرسيفر IPK أو DreamOS DEB):
-
+### صور IPK (OpenATV, OpenPLi, OpenBH, OpenViX, VTi)
 ```sh
-wget -qO- [https://mizouh1984.github.io/MizouScreenShot-Enigma2/install.sh](https://mizouh1984.github.io/MizouScreenShot-Enigma2/install.sh) | sh
+opkg install --force-overwrite https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_1.0.5_all.ipk
+```
+
+### صور DreamOS DEB (OE2.5 / OE2.6)
+```sh
+dpkg -i https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_1.0.5_all.deb
+apt-get -f -y install
+```
+
+## النشر على GitHub و E2 Store
+1. ارفع محتويات هذا المستودع إلى `https://github.com/mizouh1984/MizouScreenShot-Enigma2`.
+2. أنشئ إصداراً (Release) بوسم `v1.0.5` أو شغّل GitHub Action لبناء ملفي `.ipk` و `.deb` تلقائياً.
+3. استخدم ملفات `e2store.json` و `meta/plugin_mizouscreenshot.xml` و `version.json` لإضافة البلوجن إلى متجر **E2 Store**.

@@ -1,7 +1,11 @@
 {
-  "version": "1.0.4",
-  "tag": "v1.0.4",
-  "ipk_url": "https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_all.ipk",
-  "deb_url": "https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_all.deb",
-  "changelog": "Release v1.0.4 - MizouScreenShot by mizouh1984"
+  "plugin": "MizouScreenShot",
+  "package": "enigma2-plugin-extensions-mizouscreenshot",
+  "version": "1.0.5",
+  "author": "mizouh1984",
+  "exclusive": "mizouh1984",
+  "ipk_url": "https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_1.0.5_all.ipk",
+  "deb_url": "https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_1.0.5_all.deb",
+  "changelog": "Release v1.0.5: Fixed AutoUpdater runner & opkg/dpkg force-upgrade, added GitHub cache-busting & Releases API asset fallback, .pyc cache cleanup, and universal single-string command execution.",
+  "min_enigma2": "2.0"
 }

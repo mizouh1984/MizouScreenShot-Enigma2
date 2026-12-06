@@ -154,9 +154,17 @@ def get_framebuffer_scale():
         return (1, 1)
 
 
+def shell_quote(value):
+    """Safely quote arguments for /bin/sh -c across Python 2 and Python 3."""
+    text = ensure_text(value)
+    sq = chr(39)
+    dq = chr(34)
+    return sq + text.replace(sq, sq + dq + sq + dq + sq) + sq
+
+
 def http_get_bytes(url, timeout=12):
     """Fetch remote URL safely with User-Agent and TLS fallback for older receivers."""
-    headers = {"User-Agent": "MizouScreenShot/1.0.1 (mizouh1984)"}
+    headers = {"User-Agent": "MizouScreenShot/1.0.5 (mizouh1984)"}
     req = url_request.Request(url, headers=headers)
     try:
         ctx = ssl.create_default_context()
