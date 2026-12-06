@@ -9,7 +9,7 @@ from __future__ import print_function
 import json
 import os
 import threading
-from enigma import eConsoleAppContainer
+from enigma import eConsoleAppContainer, eTimer
 from Screens.MessageBox import MessageBox
 from Screens.Standby import TryQuitMainloop
 from Tools import Notifications
@@ -44,6 +44,14 @@ class MizouAutoUpdater(object):
     def __init__(self):
         self._container = None
         self._conn = None
+        self._ui_timer = None
+        self._ui_timer_conn = None
+
+    def _run_on_main_thread(self, callback):
+        """Safely dispatch UI calls back to Enigma2's main thread."""
+        self._ui_timer = eTimer()
+        self._ui_timer_conn = connect_app_closed(self._ui_timer, callback)
+        self._ui_timer.start(100, True)
 
     def check_for_updates_async(self):
         """Run silent startup update check in a background thread."""
@@ -106,11 +114,14 @@ class MizouAutoUpdater(object):
                 MessageBox.TYPE_YESNO,
             )
         else:
-            Notifications.AddNotification(
-                MessageBox,
-                "Update v%s available for %s! Open plugin settings to install." % (remote_ver, PLUGIN_NAME),
-                type=MessageBox.TYPE_INFO,
-                timeout=6,
+            msg = "Update v%s available for %s! Open plugin settings to install." % (remote_ver, PLUGIN_NAME)
+            self._run_on_main_thread(
+                lambda: Notifications.AddNotification(
+                    MessageBox,
+                    msg,
+                    type=MessageBox.TYPE_INFO,
+                    timeout=6,
+                )
             )
 
     def _download_and_install(self, session, pkg_url, pkg_fmt):
@@ -126,7 +137,7 @@ class MizouAutoUpdater(object):
             return
 
         if pkg_fmt == "deb":
-            cmd = "dpkg -i --force-overwrite '%s' || apt-get -f -y install" % tmp_pkg
+            cmd = "DEBIAN_FRONTEND=noninteractive dpkg -i --force-overwrite --force-confold '%s' || apt-get -f -y install" % tmp_pkg
         else:
             cmd = "opkg install --force-reinstall '%s'" % tmp_pkg
 
