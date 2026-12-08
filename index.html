@@ -6,7 +6,7 @@
   <title>MizouScreenShot — Exclusive Enigma2 Plugin by mizouh1984</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-main: #090d16;
@@ -96,28 +96,6 @@
       padding: 3.5rem 1rem 2.5rem;
     }
 
-    .version-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: var(--accent);
-      padding: 0.35rem 1rem;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 1.25rem;
-    }
-
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--green);
-      border-radius: 50%;
-      box-shadow: 0 0 8px var(--green);
-    }
-
     .hero h1 {
       font-size: clamp(2rem, 4.5vw, 3.1rem);
       font-weight: 800;
@@ -133,6 +111,62 @@
       color: var(--text-muted);
       font-size: 1.1rem;
     }
+
+    /* Shields-style GitHub Badges (مثل الصورة تماماً) */
+    .github-badges {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 0 auto 2.25rem;
+      direction: ltr;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .gh-badge {
+      display: inline-flex;
+      align-items: stretch;
+      border-radius: 4px;
+      overflow: hidden;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      text-decoration: none;
+      transition: transform 0.15s ease;
+    }
+
+    .gh-badge:hover {
+      transform: translateY(-2px);
+    }
+
+    .gh-badge-label {
+      background-color: #555555;
+      color: #ffffff;
+      padding: 0.45rem 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .gh-badge-label svg {
+      width: 17px;
+      height: 17px;
+      fill: #ffffff;
+    }
+
+    .gh-badge-value {
+      padding: 0.45rem 0.95rem;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 78px;
+    }
+
+    .bg-blue { background-color: #007ec6; }
+    .bg-green { background-color: #2ea44f; }
+    .bg-orange { background-color: #e05d44; }
 
     /* Download Buttons */
     .download-grid {
@@ -313,15 +347,33 @@
     </header>
 
     <section class="hero">
-      <div class="version-pill">
-        <span class="pulse-dot"></span>
-        <span>آخر إصدار متاح: <strong id="latest-version">v1.0.1</strong></span>
-      </div>
-
       <h1>MizouScreenShot لـ Enigma2</h1>
       <p>
         بلوجن احترافي وحصري من تطوير <strong>mizouh1984</strong> لالتقاط لقطات الشاشة بصيغة <strong>PNG</strong> أصلية عالية الجودة حتى دقة 4K UHD، مع الحفظ التلقائي، معرض صور مدمج، والتحديث التلقائي المباشر.
       </p>
+
+      <!-- شارات الإحصائيات المطابقة للصورة -->
+      <div class="github-badges">
+        <a href="https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases" target="_blank" class="gh-badge">
+          <span class="gh-badge-label">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+            </svg>
+            TOTAL DOWNLOADS
+          </span>
+          <span class="gh-badge-value bg-blue" id="total-downloads">...</span>
+        </a>
+
+        <a href="https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest" target="_blank" class="gh-badge">
+          <span class="gh-badge-label">LATEST VERSION</span>
+          <span class="gh-badge-value bg-green" id="latest-version">V1.0.1</span>
+        </a>
+
+        <a href="https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest" target="_blank" class="gh-badge">
+          <span class="gh-badge-label">LATEST DOWNLOADS</span>
+          <span class="gh-badge-value bg-orange" id="latest-downloads">...</span>
+        </a>
+      </div>
 
       <div class="download-grid">
         <a id="btn-ipk" href="https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_all.ipk" class="btn btn-ipk">
@@ -333,7 +385,6 @@
       </div>
 
       <div class="stats-bar">
-        <span>📦 إجمالي التحميلات: <strong id="total-downloads">...</strong></span>
         <span>🐍 البيئة: <strong>Python 2.7 & Python 3.x</strong></span>
         <span>🛒 متوفر أيضاً على: <strong>E2 Store</strong></span>
       </div>
@@ -418,10 +469,22 @@
         const releases = await res.json();
         if (Array.isArray(releases) && releases.length > 0) {
           const latest = releases[0];
+          
+          // تحديث رقم آخر إصدار بحروف كبيرة مثل الصورة
           if (latest.tag_name) {
-            document.getElementById('latest-version').textContent = latest.tag_name;
+            document.getElementById('latest-version').textContent = latest.tag_name.toUpperCase();
           }
 
+          // حساب تحميلات آخر إصدار فقط
+          let latestDownloads = 0;
+          if (Array.isArray(latest.assets)) {
+            latest.assets.forEach(asset => {
+              latestDownloads += asset.download_count || 0;
+            });
+          }
+          document.getElementById('latest-downloads').textContent = latestDownloads.toLocaleString();
+
+          // حساب إجمالي التحميلات لكل الإصدارات
           let totalDownloads = 0;
           releases.forEach(rel => {
             if (Array.isArray(rel.assets)) {
@@ -433,7 +496,8 @@
           document.getElementById('total-downloads').textContent = totalDownloads.toLocaleString();
         }
       } catch (err) {
-        document.getElementById('total-downloads').textContent = 'متاح';
+        document.getElementById('total-downloads').textContent = '0';
+        document.getElementById('latest-downloads').textContent = '0';
       }
     }
 
