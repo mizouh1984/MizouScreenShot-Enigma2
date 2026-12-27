@@ -16,6 +16,7 @@ except ImportError:
 
 from . import init_plugin_config, PLUGIN_NAME
 from .ScreenshotManager import screenshot_manager
+from .VideoRecorder import video_recorder
 
 PLUGIN_DIR = os.path.dirname(os.path.abspath(__file__))
 KEYMAP_PATH = os.path.join(PLUGIN_DIR, "keymap.xml")
@@ -37,7 +38,7 @@ KEY_CODE_MAP = {
 
 
 class MizouHotkeyController(object):
-    """Global action map hook supporting short and long key presses."""
+    """Global action map hook supporting independent screenshot and 4K video hotkeys."""
 
     def __init__(self):
         self._bound = False
@@ -61,41 +62,48 @@ class MizouHotkeyController(object):
                 pass
             self._bound = False
 
+    def _matches_binding(self, key, flag, key_name, want_long):
+        target_code = KEY_CODE_MAP.get(key_name)
+        if target_code is None or key != target_code:
+            return False
+        if want_long and flag == 3:
+            return True
+        if (not want_long) and flag == 0:
+            return True
+        return False
+
     def _handle_key(self, key, flag):
         """
         Intercept remote key events cleanly.
         flag == 0: key make (press), flag == 1: key break (release), flag == 3: long press.
         """
         cfg = init_plugin_config()
-        if not cfg.enabled.value:
-            return 0
 
-        target_key = cfg.hotkey.value
-        target_code = KEY_CODE_MAP.get(target_key)
-        if target_code is None or key != target_code:
-            return 0
-
-        want_long = bool(cfg.long_press.value)
-        if want_long and flag == 3:
+        if cfg.enabled.value and self._matches_binding(key, flag, cfg.hotkey.value, bool(cfg.long_press.value)):
             screenshot_manager.capture()
             return 1
-        if (not want_long) and flag == 0:
-            screenshot_manager.capture()
+
+        if cfg.video_enabled.value and self._matches_binding(key, flag, cfg.video_hotkey.value, bool(cfg.video_long_press.value)):
+            video_recorder.toggle_recording()
             return 1
+
         return 0
 
     def write_and_reload_keymap(self):
-        """Persist active hotkey to keymap.xml and reload Enigma2 keymap parser."""
+        """Persist active screenshot and video hotkeys to keymap.xml and reload parser."""
         cfg = init_plugin_config()
-        key_name = cfg.hotkey.value or "KEY_HELP"
-        flags = "l" if cfg.long_press.value else "m"
+        shot_key = cfg.hotkey.value or "KEY_HELP"
+        shot_flags = "l" if cfg.long_press.value else "m"
+        vid_key = cfg.video_hotkey.value or "KEY_RECORD"
+        vid_flags = "l" if cfg.video_long_press.value else "m"
         xml_content = (
             "<keymap>\n"
             '  <map context="GlobalActions">\n'
             '    <key id="%s" mapto="mizouCaptureScreenshot" flags="%s" />\n'
+            '    <key id="%s" mapto="mizouToggleVideoRecord" flags="%s" />\n'
             "  </map>\n"
             "</keymap>\n"
-        ) % (key_name, flags)
+        ) % (shot_key, shot_flags, vid_key, vid_flags)
         try:
             with open(KEYMAP_PATH, "w") as fh:
                 fh.write(xml_content)

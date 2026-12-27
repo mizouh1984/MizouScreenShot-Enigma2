@@ -164,7 +164,7 @@ def shell_quote(value):
 
 def http_get_bytes(url, timeout=12):
     """Fetch remote URL safely with User-Agent and TLS fallback for older receivers."""
-    headers = {"User-Agent": "MizouScreenShot/1.0.5 (mizouh1984)"}
+    headers = {"User-Agent": "MizouScreenShot/1.1.0 (mizouh1984)"}
     req = url_request.Request(url, headers=headers)
     try:
         ctx = ssl.create_default_context()

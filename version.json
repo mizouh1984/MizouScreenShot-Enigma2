@@ -1,7 +1,11 @@
 {
-  "version": "1.0.5",
-  "tag": "v1.0.5",
-  "ipk_url": "https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_all.ipk",
-  "deb_url": "https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_all.deb",
-  "changelog": "Release v1.0.5 - MizouScreenShot by mizouh1984"
+  "plugin": "MizouScreenShot",
+  "package": "enigma2-plugin-extensions-mizouscreenshot",
+  "version": "1.1.0",
+  "author": "mizouh1984",
+  "exclusive": "mizouh1984",
+  "ipk_url": "https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_1.1.0_all.ipk",
+  "deb_url": "https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_1.1.0_all.deb",
+  "changelog": "Release v1.1.0: Added True 4K Native MPEG-TS Video Recording with customizable remote hotkey, hideable REC indicator overlay, internal Video Gallery (play/delete/rename), automatic channel+date naming, USB/HDD free space check, and max recording duration limit.",
+  "min_enigma2": "2.0"
 }

@@ -1,6 +1,6 @@
 Package: enigma2-plugin-extensions-mizouscreenshot
-Version: 1.0.5
-Description: Exclusive Enigma2 high-quality PNG screenshot plugin with custom folder, hotkey remapping, gallery browser, and GitHub auto-update by mizouh1984.
+Version: 1.1.0
+Description: Exclusive Enigma2 PNG screenshot & true 4K TS video recording plugin with custom hotkeys, hideable REC indicator, built-in galleries, USB/HDD space guard, max duration limit, and GitHub auto-update by mizouh1984.
 Section: extra
 Priority: optional
 Maintainer: mizouh1984 <mizouh1984@users.noreply.github.com>

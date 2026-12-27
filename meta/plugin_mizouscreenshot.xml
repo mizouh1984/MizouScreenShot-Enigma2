@@ -8,8 +8,8 @@
     <author>mizouh1984</author>
     <name>MizouScreenShot</name>
     <packagename>enigma2-plugin-extensions-mizouscreenshot</packagename>
-    <shortdescription>High-quality PNG screenshots to HDD/USB with auto-naming, gallery &amp; auto-update</shortdescription>
-    <description>Exclusive Enigma2 plugin by mizouh1984 for capturing lossless PNG screenshots using native aio-grab, saving automatically with date/time filenames to HDD or external USB storage, customizable hotkeys, built-in gallery browser, and automatic updates from GitHub / E2 Store.</description>
+    <shortdescription>PNG screenshots &amp; true 4K TS video recorder with custom hotkeys, galleries &amp; auto-update</shortdescription>
+    <description>Exclusive Enigma2 plugin by mizouh1984 for capturing lossless PNG screenshots and recording true 4K native MPEG-TS videos to HDD or USB with customizable hotkeys, hideable REC indicator, built-in preview galleries, storage space check, max duration limit, and automatic updates from GitHub / E2 Store.</description>
     <screenshot src="https://raw.githubusercontent.com/mizouh1984/MizouScreenShot-Enigma2/main/meta/icon.png" />
   </info>
   <files type="package">

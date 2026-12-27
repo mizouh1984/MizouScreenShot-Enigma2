@@ -1,11 +1,12 @@
 Package: enigma2-plugin-extensions-mizouscreenshot
-Version: 1.0.5
+Version: 1.1.0
 Section: enigma2/extensions
 Priority: optional
 Architecture: all
 Maintainer: mizouh1984 <mizouh1984@users.noreply.github.com>
 Recommends: aio-grab
 Homepage: https://github.com/mizouh1984/MizouScreenShot-Enigma2
-Description: Exclusive Enigma2 high-quality PNG screenshot plugin by mizouh1984
- Captures lossless PNG screenshots to HDD/USB with date-time naming,
- built-in gallery, customizable hotkeys, and GitHub/E2-Store auto-updates.
+Description: Exclusive Enigma2 PNG screenshot & true 4K video recording plugin by mizouh1984
+ Captures lossless PNG screenshots and native 4K MPEG-TS video recordings to
+ HDD/USB with customizable hotkeys, hideable REC indicator, built-in galleries,
+ storage checks, max duration limits, and GitHub/E2-Store auto-updates.
