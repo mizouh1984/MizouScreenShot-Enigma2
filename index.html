@@ -31,7 +31,7 @@
       font-family: 'Cairo', sans-serif;
       background-color: var(--bg-main);
       color: var(--text-main);
-      line-height: 1.7;
+      line-height: 1.75;
       background-image:
         radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08), transparent 35%),
         radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.08), transparent 35%);
@@ -48,7 +48,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 2rem;
+      padding-bottom: 1.5rem;
       border-bottom: 1px solid var(--border-color);
       flex-wrap: wrap;
       gap: 1rem;
@@ -75,7 +75,7 @@
 
     .nav-links {
       display: flex;
-      gap: 1rem;
+      gap: 1.15rem;
     }
 
     .nav-links a {
@@ -93,29 +93,45 @@
     /* Hero Section */
     .hero {
       text-align: center;
-      padding: 3.5rem 1rem 2.5rem;
+      padding: 3rem 1rem 2rem;
+      direction: rtl;
+      unicode-bidi: isolate;
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      font-size: clamp(2rem, 4.5vw, 3rem);
       font-weight: 800;
       margin-bottom: 1rem;
-      background: linear-gradient(to left, #ffffff, #38bdf8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #f8fafc;
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+
+    .hero h1 .ltr-brand {
+      direction: ltr;
+      unicode-bidi: isolate;
+      color: var(--accent);
     }
 
     .hero p {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto 2rem;
       color: var(--text-muted);
-      font-size: 1.1rem;
+      font-size: 1.08rem;
+      direction: rtl;
+      unicode-bidi: isolate;
     }
 
-    /* Shields-style GitHub Badges (مثل الصورة تماماً) */
+    .hero p strong {
+      color: var(--text-main);
+    }
+
+    /* Shields-style GitHub Badges */
     .github-badges {
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
+      justify-content: center;
+      flex-wrap: wrap;
       align-items: center;
       gap: 0.75rem;
       margin: 0 auto 2.25rem;
@@ -126,12 +142,13 @@
     .gh-badge {
       display: inline-flex;
       align-items: stretch;
-      border-radius: 4px;
+      border-radius: 6px;
       overflow: hidden;
       font-size: 0.85rem;
       font-weight: 700;
-      letter-spacing: 1px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      letter-spacing: 0.6px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
       text-decoration: none;
       transition: transform 0.15s ease;
     }
@@ -141,32 +158,33 @@
     }
 
     .gh-badge-label {
-      background-color: #555555;
-      color: #ffffff;
-      padding: 0.45rem 0.9rem;
+      background-color: #1e293b;
+      color: #f8fafc;
+      padding: 0.5rem 0.95rem;
       display: flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.5rem;
     }
 
     .gh-badge-label svg {
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       fill: #ffffff;
     }
 
     .gh-badge-value {
-      padding: 0.45rem 0.95rem;
+      padding: 0.5rem 1rem;
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       min-width: 78px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
     }
 
-    .bg-blue { background-color: #007ec6; }
-    .bg-green { background-color: #2ea44f; }
-    .bg-orange { background-color: #e05d44; }
+    .bg-blue { background-color: #0284c7; }
+    .bg-green { background-color: #16a34a; }
+    .bg-orange { background-color: #ea580c; }
 
     /* Download Buttons */
     .download-grid {
@@ -181,7 +199,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.65rem;
-      padding: 0.9rem 1.75rem;
+      padding: 0.95rem 1.75rem;
       border-radius: 12px;
       font-weight: 700;
       font-size: 1rem;
@@ -201,9 +219,10 @@
     }
 
     .btn-deb {
-      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      background: linear-gradient(135deg, #6d28d9, #9333ea);
       color: #ffffff;
-      box-shadow: 0 8px 25px rgba(139, 92, 246, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 8px 25px rgba(109, 40, 217, 0.35);
     }
 
     .stats-bar {
@@ -211,7 +230,7 @@
       justify-content: center;
       gap: 2rem;
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       flex-wrap: wrap;
     }
 
@@ -268,7 +287,7 @@
       border: 1px solid var(--border-color);
       border-radius: 16px;
       padding: 1.5rem;
-      margin-top: 1.5rem;
+      margin-top: 1.25rem;
     }
 
     .telnet-header {
@@ -276,6 +295,8 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 0.75rem;
+      gap: 0.75rem;
+      flex-wrap: wrap;
     }
 
     .telnet-header span {
@@ -336,25 +357,24 @@
   <div class="container">
     <header>
       <a href="#" class="brand">
-        📸 MizouScreenShot
+        📸 <span dir="ltr">MizouScreenShot</span>
         <span class="badge">Enigma2</span>
       </a>
       <nav class="nav-links">
-        <a href="https://github.com/mizouh1984/MizouScreenShot-Enigma2" target="_blank">GitHub</a>
-        <a href="https://github.com/mizouh1984/E2Store" target="_blank">E2 Store</a>
+        <a href="https://github.com/mizouh1984/MizouScreenShot-Enigma2" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/mizouh1984/E2Store" target="_blank" rel="noopener">E2 Store</a>
         <a href="#install">التثبيت</a>
       </nav>
     </header>
 
     <section class="hero">
-      <h1>MizouScreenShot لـ Enigma2</h1>
+      <h1>بلوجن <span class="ltr-brand">MizouScreenShot</span> لأجهزة Enigma2</h1>
       <p>
-        بلوجن احترافي وحصري من تطوير <strong>mizouh1984</strong> لالتقاط لقطات الشاشة بصيغة <strong>PNG</strong> أصلية عالية الجودة حتى دقة 4K UHD، مع الحفظ التلقائي، معرض صور مدمج، والتحديث التلقائي المباشر.
+        بلوجن احترافي وحصري من تطوير <strong>mizouh1984</strong> لالتقاط لقطات الشاشة بصيغة <strong>PNG</strong> أصلية حتى 4K UHD، وتسجيل الفيديو بجودة <strong>4K MPEG-TS</strong> الأصلية مع معرض مدمج وتحديث تلقائي مباشر.
       </p>
 
-      <!-- شارات الإحصائيات المطابقة للصورة -->
       <div class="github-badges">
-        <a href="https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases" target="_blank" class="gh-badge">
+        <a href="https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases" target="_blank" rel="noopener" class="gh-badge">
           <span class="gh-badge-label">
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
@@ -364,12 +384,12 @@
           <span class="gh-badge-value bg-blue" id="total-downloads">...</span>
         </a>
 
-        <a href="https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest" target="_blank" class="gh-badge">
+        <a href="https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest" target="_blank" rel="noopener" class="gh-badge">
           <span class="gh-badge-label">LATEST VERSION</span>
-          <span class="gh-badge-value bg-green" id="latest-version">V1.0.1</span>
+          <span class="gh-badge-value bg-green" id="latest-version">V1.1.0</span>
         </a>
 
-        <a href="https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest" target="_blank" class="gh-badge">
+        <a href="https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest" target="_blank" rel="noopener" class="gh-badge">
           <span class="gh-badge-label">LATEST DOWNLOADS</span>
           <span class="gh-badge-value bg-orange" id="latest-downloads">...</span>
         </a>
@@ -377,15 +397,15 @@
 
       <div class="download-grid">
         <a id="btn-ipk" href="https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_all.ipk" class="btn btn-ipk">
-          ⬇️ تحميل نسخه IPK (OpenATV / OpenPLi / EGAMI)
+          ⬇️ تحميل نسخة IPK (OpenATV / OpenPLi / EGAMI)
         </a>
         <a id="btn-deb" href="https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_all.deb" class="btn btn-deb">
-          ⬇️ تحميل نسخه DEB (DreamOS OE2.5 / OE2.6)
+          ⬇️ تحميل نسخة DEB (DreamOS OE2.5 / OE2.6)
         </a>
       </div>
 
       <div class="stats-bar">
-        <span>🐍 البيئة: <strong>Python 2.7 & Python 3.x</strong></span>
+        <span>🐍 البيئة: <strong>Python 2.7 &amp; Python 3.x</strong></span>
         <span>🛒 متوفر أيضاً على: <strong>E2 Store</strong></span>
       </div>
     </section>
@@ -393,27 +413,27 @@
     <h2 class="section-title">✨ المميزات الرئيسية</h2>
     <section class="features">
       <div class="card">
-        <div class="card-icon">🖼️</div>
-        <h3>جودة PNG أصلية (Lossless)</h3>
-        <p>يعتمد على محرك <code>aio-grab</code> لتصوير البث المباشر وواجهة القوائم بدقة تصل إلى 4K UHD دون أي تأثير أو تقطيع على القناة.</p>
+        <div class="card-icon">🎥</div>
+        <h3>تسجيل فيديو 4K أصلي (MPEG-TS)</h3>
+        <p>حفظ مباشر للبث دون إعادة ترميز مع زر ريموت مستقل، مؤشر REC قابل للإخفاء، فحص للمساحة، وحد أقصى للمدة.</p>
       </div>
 
       <div class="card">
-        <div class="card-icon">🗂️</div>
-        <h3>تسمية وحفظ تلقائي</h3>
-        <p>حفظ تلقائي بصيغة <code>Mizou_ChannelName_YYYY-MM-DD_HH-MM-SS.png</code> داخل مجلد مخصص على وحدة التخزين.</p>
+        <div class="card-icon">🖼️</div>
+        <h3>جودة PNG أصلية (Lossless)</h3>
+        <p>يعتمد على محرك <code>aio-grab</code> لتصوير البث المباشر وواجهة القوائم بدقة تصل إلى 4K UHD دون أي تأثير على القناة.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🎬</div>
+        <h3>معرض صور وفيديو مدمج</h3>
+        <p>معاينة وتشغيل وحذف وإعادة تسمية اللقطات والتسجيلات مباشرة من واجهة البلوجن مع تسمية تلقائية باسم القناة والوقت.</p>
       </div>
 
       <div class="card">
         <div class="card-icon">💾</div>
-        <h3>دعم جميع وحدات التخزين</h3>
-        <p>يدعم القرص الصلب <code>/media/hdd</code>، الفلاش <code>/media/usb</code>، كارت الذاكرة، ومسارات الشبكة مع معرض صور مدمج.</p>
-      </div>
-
-      <div class="card">
-        <div class="card-icon">🎮</div>
-        <h3>تخصيص أزرار الريموت</h3>
-        <p>إمكانية اختيار زر الريموت المناسب وتحديد نوع الضغط (قصير أو طويل) لالتقاط الصورة مباشرة من الإعدادات.</p>
+        <h3>دعم USB و HDD والتخزين</h3>
+        <p>يدعم القرص الصلب <code>/media/hdd</code>، الفلاش <code>/media/usb</code>، كارت الذاكرة، ومسارات الشبكة.</p>
       </div>
 
       <div class="card">
@@ -433,10 +453,18 @@
 
     <div class="telnet-box">
       <div class="telnet-header">
+        <span>⚡ أمر موحد قصير (يكتشف IPK أو DreamOS DEB تلقائياً)</span>
+        <button class="copy-btn" onclick="copyCmd('cmd-auto', this)">نسخ الأمر</button>
+      </div>
+      <pre id="cmd-auto">wget -qO- https://mizouh1984.github.io/MizouScreenShot-Enigma2/install.sh | sh</pre>
+    </div>
+
+    <div class="telnet-box">
+      <div class="telnet-header">
         <span>1️⃣ أجهزة IPK (OpenATV, OpenPLi, EGAMI, OpenBH, OpenViX, VTi)</span>
         <button class="copy-btn" onclick="copyCmd('cmd-ipk', this)">نسخ الأمر</button>
       </div>
-      <pre id="cmd-ipk">wget -qO /tmp/mizouscreenshot.ipk https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_all.ipk && opkg install --force-overwrite /tmp/mizouscreenshot.ipk && rm -f /tmp/mizouscreenshot.ipk</pre>
+      <pre id="cmd-ipk">wget -qO /tmp/mizouscreenshot.ipk https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_all.ipk &amp;&amp; opkg install --force-overwrite /tmp/mizouscreenshot.ipk &amp;&amp; rm -f /tmp/mizouscreenshot.ipk</pre>
     </div>
 
     <div class="telnet-box">
@@ -444,11 +472,11 @@
         <span>2️⃣ أجهزة DreamOS DEB (OE2.5 / OE2.6)</span>
         <button class="copy-btn" onclick="copyCmd('cmd-deb', this)">نسخ الأمر</button>
       </div>
-      <pre id="cmd-deb">wget -qO /tmp/mizouscreenshot.deb https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_all.deb && dpkg -i /tmp/mizouscreenshot.deb && apt-get -f -y install && rm -f /tmp/mizouscreenshot.deb</pre>
+      <pre id="cmd-deb">wget -qO /tmp/mizouscreenshot.deb https://github.com/mizouh1984/MizouScreenShot-Enigma2/releases/latest/download/enigma2-plugin-extensions-mizouscreenshot_all.deb &amp;&amp; dpkg -i /tmp/mizouscreenshot.deb &amp;&amp; apt-get -f -y install &amp;&amp; rm -f /tmp/mizouscreenshot.deb</pre>
     </div>
 
     <footer>
-      تطوير وبرمجة <a href="https://github.com/mizouh1984" target="_blank">mizouh1984</a> • متوافق مع متجر <a href="https://github.com/mizouh1984/E2Store" target="_blank">E2 Store</a>
+      تطوير وبرمجة <a href="https://github.com/mizouh1984" target="_blank" rel="noopener">mizouh1984</a> • متوافق مع متجر <a href="https://github.com/mizouh1984/E2Store" target="_blank" rel="noopener">E2 Store</a>
     </footer>
   </div>
 
@@ -469,13 +497,11 @@
         const releases = await res.json();
         if (Array.isArray(releases) && releases.length > 0) {
           const latest = releases[0];
-          
-          // تحديث رقم آخر إصدار بحروف كبيرة مثل الصورة
+
           if (latest.tag_name) {
             document.getElementById('latest-version').textContent = latest.tag_name.toUpperCase();
           }
 
-          // حساب تحميلات آخر إصدار فقط
           let latestDownloads = 0;
           if (Array.isArray(latest.assets)) {
             latest.assets.forEach(asset => {
@@ -484,7 +510,6 @@
           }
           document.getElementById('latest-downloads').textContent = latestDownloads.toLocaleString();
 
-          // حساب إجمالي التحميلات لكل الإصدارات
           let totalDownloads = 0;
           releases.forEach(rel => {
             if (Array.isArray(rel.assets)) {
